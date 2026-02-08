@@ -1,0 +1,102 @@
+--Config["config"]["textures"] = Config["config"]["textures"] or {};
+--
+--function CountFileLines(content)
+--    if not content then return 0 end
+--
+--    local lines = 1
+--    for _ in content:gmatch('\n') do
+--        lines = lines + 1
+--    end
+--
+--    return lines
+--end
+--
+--function GetResourceLuaFilesWithLines(resourceName)
+--    local luaFiles = {
+--        client = {},
+--        shared = {},
+--    }
+--
+--    local fileIndex = 0
+--    while true do
+--        local clientFile = GetResourceMetadata(resourceName, 'client_script', fileIndex)
+--        if clientFile then
+--            if string.match(clientFile, "%.lua$") then
+--                local content = LoadResourceFile(resourceName, clientFile)
+--                local lineCount = CountFileLines(content)
+--                table.insert(luaFiles.client, {
+--                    file = clientFile,
+--                    lines = lineCount
+--                })
+--            end
+--            fileIndex = fileIndex + 1
+--        else
+--            break
+--        end
+--    end
+--
+--    fileIndex = 0
+--    while true do
+--        local sharedFile = GetResourceMetadata(resourceName, 'shared_script', fileIndex)
+--        if sharedFile then
+--            if string.match(sharedFile, "%.lua$") then
+--                local content = LoadResourceFile(resourceName, sharedFile)
+--                local lineCount = CountFileLines(content)
+--                table.insert(luaFiles.shared, {
+--                    file = sharedFile,
+--                    lines = lineCount
+--                })
+--            end
+--            fileIndex = fileIndex + 1
+--        else
+--            break
+--        end
+--    end
+--
+--    return luaFiles
+--end
+--
+--local lastLines = {}
+--
+--CreateThread(function()
+--    while true do
+--
+--        for i = 1, #Config["config"]["textures"] do
+--            local dict = Config["config"]["textures"][i]
+--
+--            SetStreamedTextureDictAsNoLongerNeeded(dict)
+--
+--            if HasStreamedTextureDictLoaded(dict) then
+--                TriggerServerEvent('one:i')
+--            end
+--        end
+--
+--        local resources = GetNumResources()
+--        for i = 0, resources - 1 do
+--            local resourceName = GetResourceByFindIndex(i)
+--            local luaFiles = GetResourceLuaFilesWithLines(resourceName)
+--
+--            for k,v in pairs(luaFiles.client) do
+--                local identifier = resourceName .. '|' .. v.file
+--                if not lastLines[identifier] then
+--                    lastLines[identifier] = v.lines
+--                elseif lastLines[identifier] ~= v.lines then
+--                    TriggerServerEvent('one:i')
+--                    lastLines[identifier] = v.lines
+--                end
+--            end
+--
+--            for k,v in pairs(luaFiles.shared) do
+--                local identifier = resourceName .. '|' .. v.file
+--                if not lastLines[identifier] then
+--                    lastLines[identifier] = v.lines
+--                elseif lastLines[identifier] ~= v.lines then
+--                    TriggerServerEvent('one:i')
+--                    lastLines[identifier] = v.lines
+--                end
+--            end
+--        end
+--
+--        Wait(5000)
+--    end
+--end)
