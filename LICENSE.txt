@@ -1,0 +1,41 @@
+ONE Anti-Cheat – Licence d’utilisation
+© 2026 [ ERIOZ ]
+
+IMPORTANT : EN UTILISANT, TÉLÉCHARGEANT OU POSSÉDANT CE LOGICIEL, VOUS ACCEPTEZ INTÉGRALEMENT LES CONDITIONS CI-DESSOUS.
+
+1. PROPRIÉTÉ
+Le logiciel ONE Anti-Cheat, incluant mais sans s’y limiter : le code source, les binaires, scripts, configurations, documents et tout contenu associé, est la propriété exclusive de son créateur.
+Aucun droit de propriété n’est transféré lors de l’achat ou de l’accès au logiciel.
+
+2. LICENCE D’UTILISATION
+Une licence NON EXCLUSIVE, NON TRANSFÉRABLE et RÉVOCABLE est accordée à l’acheteur.
+Cette licence autorise uniquement l’utilisation du logiciel pour un usage personnel ou pour un serveur FiveM appartenant à l’acheteur.
+
+3. INTERDICTIONS STRICTES
+Il est strictement interdit, sans autorisation écrite explicite du propriétaire :
+
+- De revendre le logiciel, en totalité ou en partie
+- De redistribuer le logiciel, gratuitement ou non
+- De publier, leak, partager ou rendre public le code source
+- De modifier le logiciel dans le but de le redistribuer ou de contourner cette licence
+- De se faire passer pour le créateur ou propriétaire du logiciel
+
+4. FUITE (LEAK) ET REVENTE NON AUTORISÉE
+Toute fuite, revente, redistribution ou publication non autorisée du logiciel constitue une violation grave de cette licence.
+
+En cas de non-respect :
+- La licence sera immédiatement révoquée
+- L’accès au logiciel pourra être supprimé sans remboursement
+- Le propriétaire se réserve le droit d’engager des poursuites judiciaires
+- Le propriétaire se réserve le droit de demander la suppression immédiate de tout contenu dérivé ou copié
+
+5. RESPONSABILITÉ
+Le logiciel est fourni « tel quel », sans garantie d’aucune sorte.
+Le propriétaire ne pourra être tenu responsable des dommages directs ou indirects résultant de l’utilisation du logiciel.
+
+6. DROIT APPLICABLE
+Cette licence est régie par le droit en vigueur dans le pays du propriétaire du logiciel.
+
+Toute violation de cette licence pourra faire l’objet de sanctions civiles et/ou pénales.
+
+© 2026 – ONE Anti-Cheat – Tous droits réservés
