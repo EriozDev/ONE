@@ -1,7 +1,7 @@
 LOG = {}
 
 LOG.path = {
-    { label = 'bans', webhook = O_.webhook },
+    { label = 'bans', webhook = Config.webhook },
 }
 
 LOG.colors = {

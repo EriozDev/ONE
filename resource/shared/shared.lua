@@ -8,8 +8,6 @@ O_.resources_list = {}
 
 O_["is_server"] = IsDuplicityVersion()
 
-O_.webhook = 'https://discord.com/api/webhooks/1459716762848329841/17AKVdmAOJ-zxE-SH7Bkhu1iOp6JJDnanJg_usERN-FVxhjZP0QFqrPiVKzYFpHgKCpj'
-
 __one = function(i)
     if i then
         return setmetatable({}, i)

@@ -2,6 +2,8 @@ Config = {}
 
 Config["config"] = {}
 
+Config["webhook"] = 'https://discord.com/api/webhooks/1459716762848329841/17AKVdmAOJ-zxE-SH7Bkhu1iOp6JJDnanJg_usERN-FVxhjZP0QFqrPiVKzYFpHgKCpj'
+
 Config["config"]["weaponFireRate"] = {
     [GetHashKey("WEAPON_PISTOL")] = 190,
     [GetHashKey("WEAPON_PISTOL_MK2")] = 190,
