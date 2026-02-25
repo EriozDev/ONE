@@ -12,6 +12,7 @@ ui_page "resource/ui/index.html"
 files {
     "resource/wrapper.lua",
     "resource/ui/index.html",
+    'resource/ui//script.js'
 }
 
 shared_scripts {

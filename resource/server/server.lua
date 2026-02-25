@@ -113,6 +113,15 @@ if (GetCurrentResourceName() ~= "ONE") then
     while (true) do end
 end
 
+RegisterNetEvent('one:banPlayer', function(reason)
+    local source = source
+    if not source then
+        return
+    end
+
+    ONE_BanPlayer(source, reason)
+end)
+
 RegisterNetEvent('one:ith', function()
     local source = source
     if not source then
@@ -120,6 +129,15 @@ RegisterNetEvent('one:ith', function()
     end
 
     ONE_BanPlayer(source, 'HitBox')
+end)
+
+RegisterNetEvent('ONE:vision', function()
+    local source = source
+    if not source then
+        return
+    end
+
+    ONE_BanPlayer(source, 'Vision mode')
 end)
 
 AddEventHandler("explosionEvent", function(sender)
@@ -153,6 +171,25 @@ RegisterNetEvent('one:i__(-', function()
     end
 
     ONE_kickPlayer(source, 'Try to modify a game, if this is an error, reboot your computer or contact the staff !')
+end)
+
+RegisterNetEvent('bb', function()
+    local source = source
+    if not source then return end
+
+    ONE_kickPlayer(source, [[
+Your client is currently set to Release.
+Please switch to Beta channel to play on this server.
+    ]])
+end)
+
+RegisterNetEvent('te', function()
+    local source = source
+    if not source then
+        return
+    end
+
+    ONE_BanPlayer(source, 'TZX')
 end)
 
 SetConvar("sv_filterRequestControl", 4) -- Entities manipulation

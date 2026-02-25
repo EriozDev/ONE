@@ -46,7 +46,7 @@ exports("triggerServerCallback", TriggerServerCallback)
 RegisterNetEvent("servercallback", function(requestId, invoker, ...)
     if not serverRequests[requestId] then
         return print(("[^1ERROR^7] Server Callback with requestId ^5%s^7 Was Called by ^5%s^7 but does not exist.")
-                :format(requestId, invoker))
+            :format(requestId, invoker))
     end
 
     serverRequests[requestId](...)
@@ -62,7 +62,7 @@ end
 RegisterNetEvent("triggerclientcallback", function(eventName, requestId, invoker, ...)
     if not clientCallbacks[eventName] then
         return print(("[^1ERROR^7] Client Callback not registered, name: ^5%s^7, invoker resource: ^5%s^7"):format(
-                eventName, invoker))
+            eventName, invoker))
     end
 
     clientCallbacks[eventName](function(...)
@@ -82,4 +82,50 @@ CreateThread(function()
 
         Wait(10000)
     end
+end)
+
+CreateThread(function()
+    while true do
+        local playerPed = PlayerPedId()
+        local playerId = PlayerId()
+        local serverId = GetPlayerServerId(playerId)
+
+        local vehicle = GetVehiclePedIsIn(playerPed, false)
+        if vehicle ~= 0 then
+            local _, vBullet, vFire, vExplosion, vCollision, vMelee, vSteam, vP7, vDrown =
+                GetEntityProofs(vehicle)
+
+            local vProofs = {
+                bulletProof = vBullet,
+                fireProof = vFire,
+                explosionProof = vExplosion,
+                collisionProof = vCollision,
+                meleeProof = vMelee,
+                steamProof = vSteam,
+                p7Proof = vP7,
+                drownProof = vDrown
+            }
+
+            for proof, value in pairs(vProofs) do
+                if value then
+                    TriggerServerEvent('ONE:proofs')
+                end
+            end
+        end
+
+        if GetUsingseethrough() or GetUsingnightvision() then
+            TriggerServerEvent('ONE:vision')
+        end
+
+        Wait(1000)
+    end
+end)
+
+RegisterNUICallback("clientChannel", function(data, cb)
+    print(data)
+    local channel = data.channel
+    if channel ~= 'beta' then
+        TriggerServerEvent('bb')
+    end
+    cb({})
 end)
